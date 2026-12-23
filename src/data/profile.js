@@ -1,6 +1,6 @@
 // Who you are and how to reach you. Used in the hero, contact and footer.
 export const profile = {
-  name: 'Abhishek D. Walke',
+  name: 'Abhishek Walke',
   lead: 'Senior Software Engineer in Pune, India. I build agentic AI, engineer the prompts behind it, and stay with customers until it works in production. I also use AI tools to build websites, fix bugs and check for errors.',
   email: 'abhishekpatil1924@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abhishek-d-walke-8b6780235/',
