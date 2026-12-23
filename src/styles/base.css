@@ -1,0 +1,77 @@
+/* =====================================================================
+   1. THEME: change these to recolour the page.
+      The 3D blocks have a matching palette at the top of src/three/palette.js
+   ===================================================================== */
+:root{
+  color-scheme:light;
+  --yellow:#ffc414; --white:#fff; --blue:#1d3fd1; --red:#ff5a36; --ink:#14151a;
+  --bar:60px;                       /* height of the navigation bar */
+  --font:"Archivo Variable","Archivo","Helvetica Neue",Arial,sans-serif;
+}
+
+/* 2. BASE */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.55 var(--font);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.03;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(46px,6.3vw,92px)}
+h2{font-size:clamp(31px,3.5vw,50px)}
+h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0 0 1em;max-width:62ch}
+ul,ol,dl{margin:0;padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px}
+.skip:focus{top:8px}
+
+/* 3. LAYERS
+   Section colours are not positioned, so the fixed canvas (z 1) is painted
+   over them, and .wrap (z 2) is painted over the canvas. */
+#scene{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:1320px;margin:auto;padding:0 max(4vw,20px)}
+.yellow{background:var(--yellow)} .white{background:var(--white)}
+.blue{background:var(--blue);color:#fff} .red{background:var(--red)}
+.ink{background:var(--ink);color:#fff}
+
+/* 4. NAVIGATION: a row on wide screens, a menu button below 960px */
+header{position:fixed;inset:0 0 auto;z-index:5;height:var(--bar);display:flex;align-items:center;gap:6px;background:var(--white);color:var(--ink);padding:0 max(4vw,20px)}
+.brand{font-weight:800;font-stretch:112%;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:2px}
+nav a,header button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:none;text-decoration:none;font-weight:600;font-size:15px;transition:background .3s}
+@media (hover:hover){nav a:hover,header button:hover{background:#ededed}}
+nav a[aria-current]{background:var(--yellow)}
+header .motion{min-width:92px;border-left:1px solid #cfcfcf;margin-left:6px}
+header .menu{display:none;background:var(--ink);color:#fff;min-width:76px}
+@media (hover:hover){header .menu:hover{background:#3a3b42}}
+header .menu:active{background:#3a3b42}
+
+/* 5. SECTIONS: text on one side, sticky 3D stage on the other */
+section .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px)}
+.stage{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));order:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)!important}
+.flip .stage{order:0}
+.flip .copy{order:2}
+.copy{align-self:center;padding:calc(var(--bar) + 6vh) 0 9vh}
+.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45}
+.role{font-weight:600;margin-bottom:.8em}
+.stack{font-size:15px;margin:1.4em 0 0}
+.big{margin:1.4em 0}
+.big strong{display:block;font-size:clamp(34px,3.6vw,52px);font-weight:800;font-stretch:112%;line-height:1.1;letter-spacing:-.02em}
+.points li{padding:.6em 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8em}
+.btn{display:inline-grid;place-items:center;min-height:50px;padding:0 24px;background:var(--ink);color:#fff;border:2px solid var(--ink);font-weight:700;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),background .25s,color .25s}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:none}
+
+/* Text pinned to points on the 3D model. scene.js moves these. */
+.tag{position:absolute;left:0;top:0;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1;padding:7px 10px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;will-change:transform}
+.read{position:absolute;inset:auto 0 22px;text-align:center;font-weight:600;font-size:15px;pointer-events:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}
+.ask{margin:1.2em 0 0;font-weight:700}
+.ask a{display:inline-flex;align-items:center;min-height:44px}
